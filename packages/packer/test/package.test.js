@@ -52,6 +52,29 @@ test('every package the build requires is declared', () => {
     assert.deepEqual(undeclared, []);
 });
 
+test('the Prettier entry point shares its style with both ESLint rules', () => {
+    const style = require('@ekz/packer/prettier');
+    assert.equal(style, require('@ekz/eslint-config-packer/prettier-config'));
+    assert.deepEqual(style, {
+        printWidth: 100,
+        singleQuote: true,
+        trailingComma: 'none',
+        bracketSpacing: true,
+        bracketSameLine: true,
+        tabWidth: 4
+    });
+
+    function prettierRule(config) {
+        return config.map((entry) => entry.rules?.['prettier/prettier']).find(Boolean);
+    }
+
+    assert.deepEqual(prettierRule(require('@ekz/packer/recommended')), ['error', style]);
+    assert.deepEqual(prettierRule(require('@ekz/packer/typescript')), [
+        'error',
+        { ...style, parser: 'typescript' }
+    ]);
+});
+
 test('the vite entry point resolves without loading webpack', () => {
     const loaded = execFileSync(
         process.execPath,

@@ -32,6 +32,7 @@
     },
     "./recommended": "./config/eslint/recommended.js",
     "./typescript": "./config/eslint/typescript.js",
+    "./prettier": "./config/prettier.js",
     "./tsconfig/*": "./tsconfig/*"
   },
   "repository": {

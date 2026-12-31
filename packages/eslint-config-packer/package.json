@@ -14,11 +14,13 @@
     "LICENSE",
     "recommended.js",
     "typescript.js",
-    "prettier.js"
+    "prettier.js",
+    "prettier-config.js"
   ],
   "exports": {
     "./recommended": "./recommended.js",
-    "./typescript": "./typescript.js"
+    "./typescript": "./typescript.js",
+    "./prettier-config": "./prettier-config.js"
   },
   "dependencies": {
     "@babel/eslint-parser": "^8.0.7",

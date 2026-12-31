@@ -1,28 +1,9 @@
 'use strict';
 
-const prettierRule = [
-    'error',
-    {
-        printWidth: 100,
-        singleQuote: true,
-        trailingComma: 'none',
-        bracketSpacing: true,
-        tabWidth: 4
-    }
-];
+const style = require('./prettier-config');
 
-const prettierTypescriptRule = [
-    'error',
-    {
-        printWidth: 100,
-        singleQuote: true,
-        trailingComma: 'none',
-        bracketSpacing: true,
-        bracketSameLine: true,
-        tabWidth: 4,
-        parser: 'typescript'
-    }
-];
+const prettierRule = ['error', { ...style }];
+const prettierTypescriptRule = ['error', { ...style, parser: 'typescript' }];
 
 module.exports = {
     prettierRule,

@@ -68,6 +68,26 @@ const typescript = require('@ekz/packer/typescript');
 module.exports = [...recommended, ...typescript];
 ```
 
+### Prettier
+
+To use the same style as Packer's ESLint rules in your editor and on the command line, install Prettier as a dev dependency and add the following field to your `package.json`.
+
+```json
+{
+  "prettier": "@ekz/packer/prettier"
+}
+```
+
+If you already use a `prettier.config.mjs`, you can extend the style there instead.
+
+```js
+import packer from '@ekz/packer/prettier';
+
+export default { ...packer, proseWrap: 'always' };
+```
+
+Prettier infers the parser from each file, so the config also works for JSON, stylesheets and Markdown. The ESLint rules still check formatting, with `bracketSameLine: true` for both JSX and TSX.
+
 ### Migrating from 0.16
 
 1.0.0 is a breaking release. The last published version used `.eslintrc` and shipped JavaScript from `src/`. This release is written in TypeScript, ships compiled output from `dist/`, requires Node.js 24+, and uses ESLint 10 flat config.
